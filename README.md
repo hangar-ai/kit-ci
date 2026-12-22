@@ -147,7 +147,7 @@ errors, a tab asked for again, a tab behind another, and a megabyte of log.
 
 The Node tests need no install step. They cover the hook's recognition of `git push` (and not
 `git push --help` or `echo git push`), the plugin, and the manifest against the rules in
-Hangar's `docs/native/kits-native.md`: Hangar's own validator is Rust, so the Node test restates
+[Hangar's documentation](https://hangarai.dev/docs): Hangar's own validator is Rust, so the Node test restates
 its rules. `test/native.test.js` runs the committed `tabs/ci.wasm` through Hangar's ABI with Node
 alone: it imports only Hangar's log and clock, exports what a tab must, asks for the run, and
 follows it.
@@ -169,8 +169,6 @@ the commit that changes its source:
 scripts/build-native.sh        # native/ → tabs/ci.wasm; rustup fetches native/rust-toolchain.toml's compiler
 ```
 
-The SDK comes from `hangar-ai/hangar`'s `feat/native-rust` branch until a release tag holds
-it; `native/Cargo.lock` pins the commit. To try the tab, link this folder in a Hangar 2
-(Settings › Kits), open the tab, and reload it from its bar after each build; or, from a
-clone of Hangar, `cargo run -p hangar-kit-host --example preview -- path/to/kit-ci/tabs/ci.wasm`
-(`--light`, `--fr`), a pretend Hangar that grants no command, which shows the tab's denied state.
+The SDK comes from [`hangar-ai/kit-sdk`](https://github.com/hangar-ai/kit-sdk), at the tag `native/Cargo.toml` names;
+`native/Cargo.lock` pins the commit. To try the tab, link this folder in a Hangar 2
+(Settings › Kits), open the tab, and reload it from its bar after each build.
